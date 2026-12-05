@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renan Alves de Araújo — Portfólio</title>
+
+  <!-- Fontes modernas do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Biblioteca de ícones Lucide (versão Vanilla via CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS DE TEMA (DARK & LIGHT MODE)
+       ========================================================================== */
+    :root[data-theme="dark"] {
+      --bg: #090c14;
+      --bg-nav: rgba(9, 12, 20, 0.88);
+      --surface: #10151f;
+      --line: #1f2736;
+      --text: #e8ecf4;
+      --muted: #8c97ab;
+      --a1: #7c8cff;
+      --a2: #3dd6f5;
+      --glow: rgba(124, 140, 255, 0.16);
+      --on-accent: #0a0d16;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-nav: rgba(246, 247, 251, 0.88);
+      --surface: #ffffff;
+      --line: #e1e5ee;
+      --text: #12172a;
+      --muted: #5b6479;
+      --a1: #4a55e0;
+      --a2: #0a8fb0;
+      --glow: rgba(74, 85, 224, 0.10);
+      --on-accent: #ffffff;
+    }
+
+    /* ==========================================================================
+       RESET E ESTILOS GLOBAIS
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Bricolage Grotesque', 'Instrument Sans', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(90deg, var(--a1), var(--a2));
+      color: var(--on-accent);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--a1), var(--a2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ==========================================================================
+       NAVBAR
+       ========================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .logo span {
+      color: var(--a1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--a1);
+      color: var(--text);
+    }
+
+    .btn-primary-sm {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary-sm:hover {
+      opacity: 0.9;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .mobile-dropdown {
+      display: none;
+      flex-direction: column;
+      padding: 12px 20px 24px;
+      border-top: 1px solid var(--line);
+      background-color: var(--bg);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .mobile-dropdown.open {
+      display: flex;
+    }
+
+    .mobile-dropdown a {
+      padding: 12px 0;
+      color: var(--muted);
+      font-size: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-dropdown a:last-child {
+      border-bottom: none;
+      margin-top: 8px;
+      text-align: center;
+      border-radius: 10px;
+      font-weight: 600;
+      background: linear-gradient(90deg, var(--a1), var(--a2));
+      color: var(--on-accent);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 140px 0 80px;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 850px;
+      height: 450px;
+      background: radial-gradient(closest-side, var(--glow), transparent);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 100%;
+    }
+
+    .pulse-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot span:first-child {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-color: #34d399;
+      animation: ping 1.8s ease-out infinite;
+    }
+
+    .pulse-dot span:last-child {
+      position: relative;
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #34d399;
+    }
+
+    @keyframes ping {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      font-size: clamp(2.15rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      word-wrap: break-word;
+    }
+
+    .hero-role {
+      margin-top: 16px;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--muted);
+    }
+
+    .hero-summary {
+      margin-top: 16px;
+      max-width: 600px;
+      font-size: clamp(0.98rem, 2vw, 1.1rem);
+      color: var(--muted);
+    }
+
+    .hero-cta-group {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--a1);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 8px;
+      margin-left: 4px;
+    }
+
+    .social-btn {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--a1);
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       SEÇÕES PADRÃO
+       ========================================================================== */
+    section {
+      padding: 84px 0;
+      scroll-margin-top: 64px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      margin-top: 8px;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .section-body {
+      margin-top: 36px;
+    }
+
+    /* ==========================================================================
+       SOBRE & ÁREAS
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 36px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 16px;
+    }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .area-card {
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      transition: border-color 0.2s;
+    }
+
+    .area-card:hover {
+      border-color: var(--a1);
+    }
+
+    .area-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .area-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .area-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       PROJETOS
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      border-color: transparent;
+      background: linear-gradient(90deg, var(--a1), var(--a2));
+      color: var(--on-accent);
+      font-weight: 600;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--a1);
+    }
+
+    .project-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.05);
+    }
+
+    .thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      background: linear-gradient(135deg, var(--glow), transparent 70%),
+                  repeating-linear-gradient(45deg, transparent 0 14px, var(--line) 14px 15px);
+    }
+
+    .project-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(8px);
+    }
+
+    .project-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-content h3 {
+      font-size: 1.15rem;
+    }
+
+    .project-content p {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .tags-list {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .project-links {
+      margin-top: 20px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .project-links a {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+
+    .project-links a.demo-btn:hover {
+      opacity: 0.9;
+    }
+
+    .project-links a.repo-btn {
+      border: 1px solid var(--line);
+    }
+
+    .project-links a.repo-btn:hover {
+      border-color: var(--a1);
+    }
+
+    /* ==========================================================================
+       HABILIDADES
+       ========================================================================== */
+    .skills-box {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .skill-row:last-child {
+      border-bottom: none;
+    }
+
+    .skill-group-title {
+      width: 220px;
+      flex-shrink: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      font-size: 0.875rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--a1);
+      color: var(--a1);
+    }
+
+    /* ==========================================================================
+       FORMAÇÃO (TIMELINE)
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      margin-left: 16px;
+      border-left: 1px solid var(--line);
+      list-style: none;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-left: 30px;
+      margin-bottom: 24px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-icon {
+      position: absolute;
+      left: -47px;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    .timeline-card {
+      padding: 20px 22px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .timeline-header h3 {
+      font-size: 1.08rem;
+    }
+
+    .status-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .status-ongoing {
+      background-color: rgba(251, 191, 36, 0.15);
+      color: #f59e0b;
+    }
+
+    .status-done {
+      background-color: rgba(52, 211, 153, 0.15);
+      color: #10b981;
+    }
+
+    .timeline-meta {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       CONTATO & RODAPÉ
+       ========================================================================== */
+    .contact-card {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 52px 28px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .contact-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(60% 80% at 50% 0%, var(--glow), transparent);
+      pointer-events: none;
+    }
+
+    .contact-card h2 {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      line-height: 1.15;
+    }
+
+    .contact-card p {
+      max-width: 460px;
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .contact-actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .contact-actions .btn-cta {
+      word-break: break-word;
+    }
+
+    .contact-socials {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE (TABLET E MOBILE)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      section {
+        padding: 64px 0;
+      }
+
+      .hero {
+        padding: 112px 0 64px;
+      }
+
+      .nav-links, .btn-primary-sm {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: grid;
+      }
+
+      .areas-grid, .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 20px;
+      }
+
+      .skill-group-title {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero-cta-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-cta-group .btn-cta {
+        width: 100%;
+      }
+
+      .social-links {
+        margin-left: 0;
+        margin-top: 4px;
+        justify-content: center;
+      }
+
+      .timeline {
+        margin-left: 14px;
+      }
+
+      .timeline-item {
+        margin-left: 24px;
+      }
+
+      .timeline-icon {
+        left: -40px;
+        width: 30px;
+        height: 30px;
+      }
+
+      .timeline-card {
+        padding: 16px 18px;
+      }
+
+      .contact-card {
+        padding: 36px 18px;
+        border-radius: 20px;
+      }
+
+      .contact-actions {
+        flex-direction: column;
+      }
+
+      .contact-actions .btn-cta {
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 12px 16px;
+      }
+
+      .project-links {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header id="main-header">
+    <div class="container nav-inner">
+      <a href="#inicio" class="logo font-display" id="nav-logo">Renan<span>.dev</span></a>
+
+      <nav class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#formacao">Formação</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Alternar tema">
+          <i data-lucide="sun" width="17" height="17"></i>
+        </button>
+        <a href="#contato" class="btn-primary-sm gradient-bg">Entrar em contato</a>
+        <button id="menu-toggle" class="icon-btn mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+          <i data-lucide="menu" width="18" height="18"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-dropdown">
+      <a href="#sobre" onclick="closeMobileMenu()">Sobre</a>
+      <a href="#projetos" onclick="closeMobileMenu()">Projetos</a>
+      <a href="#habilidades" onclick="closeMobileMenu()">Habilidades</a>
+      <a href="#formacao" onclick="closeMobileMenu()">Formação</a>
+      <a href="#contato" onclick="closeMobileMenu()">Entrar em contato</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="badge-status">
+        <span class="pulse-dot"><span></span><span></span></span>
+        <span id="hero-status">Disponível para novas oportunidades</span>
+      </div>
+
+      <h1>
+        Olá, eu sou<br>
+        <span class="gradient-text" id="hero-name">Renan Alves de Araújo</span>
+      </h1>
+
+      <p class="hero-role font-display" id="hero-role"></p>
+      <p class="hero-summary" id="hero-summary"></p>
+
+      <div class="hero-cta-group">
+        <a href="#projetos" class="btn-cta gradient-bg">
+          Ver projetos <i data-lucide="arrow-up-right" width="18" height="18"></i>
+        </a>
+        <a id="hero-cv" href="#" download class="btn-cta btn-outline">
+          <i data-lucide="download" width="18" height="18"></i> Baixar CV (PDF)
+        </a>
+        <div class="social-links" id="hero-socials"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="container">
+      <h2 class="section-title">Sobre mim</h2>
+      <p class="section-subtitle">Minha trajetória e onde posso contribuir.</p>
+
+      <div class="section-body about-grid">
+        <div class="about-text" id="about-paragraphs"></div>
+        <div class="areas-grid" id="about-areas"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="container">
+      <h2 class="section-title">Projetos em destaque</h2>
+      <p class="section-subtitle">Problemas reais, soluções funcionando. Filtre por categoria.</p>
+
+      <div class="section-body">
+        <div class="filter-bar" id="project-filters"></div>
+        <div class="projects-grid" id="projects-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section id="habilidades">
+    <div class="container">
+      <h2 class="section-title">Habilidades técnicas</h2>
+      <p class="section-subtitle">Ferramentas que uso no dia a dia.</p>
+
+      <div class="section-body">
+        <div class="skills-box" id="skills-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section id="formacao">
+    <div class="container">
+      <h2 class="section-title">Formação e certificações</h2>
+      <p class="section-subtitle">Minha base acadêmica e cursos complementares.</p>
+
+      <div class="section-body">
+        <ol class="timeline" id="education-container"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="container">
+      <div class="contact-card">
+        <div class="contact-glow"></div>
+        <h2>Vamos construir algo juntos?</h2>
+        <p>Estou aberto a vagas, estágios e projetos. Me chame por e-mail ou nas redes abaixo.</p>
+
+        <div class="contact-actions">
+          <button id="copy-email-btn" class="btn-cta gradient-bg">
+            <i data-lucide="copy" width="18" height="18"></i>
+            <span id="copy-email-text">Copiar e-mail</span>
+          </button>
+          <a id="contact-mailto" href="#" class="btn-cta btn-outline">
+            <i data-lucide="mail" width="18" height="18"></i>
+            <span id="contact-email-label"></span>
+          </a>
+        </div>
+
+        <div class="contact-socials" id="contact-socials"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer id="footer-text"></footer>
+
+  <!-- ==========================================================================
+       JAVASCRIPT — DADOS E RENDERIZAÇÃO
+       ========================================================================== -->
+  <script>
+    const portfolioData = {
+      name: "Renan Alves de Araújo",
+      role: "Desenvolvedor Web Full Stack | Suporte & Hardware",
+      status: "Disponível para novas oportunidades",
+      summary:
+        "Transformo problemas reais em software simples de usar e fácil de manter, unindo desenvolvimento web a uma sólida base prática em manutenção e infraestrutura de hardware.",
+
+      email: "renanarauj5@gmail.com",
+      github: "https://github.com/RenanAAraujo",
+      linkedin: "https://www.linkedin.com/in/renan-ara%C3%BAjo-desenvolvedor/",
+      cvUrl: "curriculo.pdf",
+
+      about: [
+        "Sou estudante e desenvolvedor apaixonado por tecnologia, com experiência prática em desenvolvimento web e manutenção de computadores e hardware. Gosto de entender o problema antes de escrever a primeira linha de código.",
+        "Hoje busco minha primeira oportunidade profissional na área de desenvolvimento para crescer em um time de engenharia, aprender com pessoas mais experientes e entregar produtos de qualidade."
+      ],
+
+      areas: [
+        { icon: "globe", title: "Desenvolvimento Web", text: "Interfaces responsivas e aplicações modernas com foco em usabilidade e desempenho." },
+        { icon: "cpu", title: "Hardware e Manutenção", text: "Diagnóstico, montagem, upgrades, manutenção preventiva e corretiva de computadores." },
+        { icon: "server", title: "Backend e APIs", text: "APIs REST, autenticação e modelagem de bancos de dados relacionais." },
+        { icon: "layers", title: "Arquitetura de Sistemas", text: "Organização de código em camadas, testes e boas práticas de versionamento." }
+      ],
+
+      projects: [
+        {
+          title: "Rotina — Organizador de Tarefas",
+          category: "Web",
+          description: "Plataforma web responsiva para que o usuário possa anotar, organizar e gerenciar suas tarefas e compromissos diários.",
+          tags: ["HTML", "CSS", "JavaScript"],
+          image: "",
+          demo: "https://exemplo.com/demo-taskflow",
+          repo: "https://github.com/RenanAAraujo/Monitorador_e_controle_de_rotina"
+        },
+        {
+          title: "Controlador de Gastos",
+          category: "Web",
+          description: "Plataforma responsiva para controle e gestão de gastos mensais, com cálculos, anotações e gráficos para gerenciamento financeiro.",
+          tags: ["HTML", "CSS", "JavaScript", "Netlify"],
+          image: "",
+          demo: "https://exemplo.com/demo-vitrine",
+          repo: "https://github.com/RenanAAraujo/Sistema_de_Gestao-Controle_financeiro"
+        },
+        {
+          title: "Dieta e Controle Alimentar",
+          category: "Web",
+          description: "Aplicação web onde o usuário registra sua alimentação, acompanha calorias ingeridas diariamente e cria anotações de progresso.",
+          tags: ["HTML", "CSS", "JavaScript"],
+          image: "",
+          demo: "https://exemplo.com/demo-agenda",
+          repo: "https://github.com/RenanAAraujo/Dieta_e_controle_alimentar"
+        },
+        {
+          title: "Bonanza Transportes",
+          category: "Web",
+          description: "Pagina web real em funcionamento para uma empresa de transportes.",
+          tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+          image: "",
+          demo: "https://bonanzatransportes.com",
+        }
+      ],
+
+      skills: [
+        { group: "Linguagens", items: ["JavaScript", "TypeScript", "Python", "PHP", "SQL"] },
+        { group: "Frontend", items: ["HTML5", "CSS3", "JavaScript (ES6+)", "Design Responsivo"] },
+        { group: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT"] },
+        { group: "Hardware & Suporte", items: ["Manutenção de Computadores", "Montagem & Upgrades", "Diagnóstico de Hardware", "Sistemas Operacionais", "Redes"] },
+        { group: "Bancos de Dados e Ferramentas", items: ["PostgreSQL", "SQLite", "Git", "GitHub", "Figma"] }
+      ],
+
+      education: [
+        {
+          title: "Bacharelado em Ciências da Computação",
+          place: "Estácio",
+          period: "Conclusão prevista em 2028",
+          status: "Em andamento",
+          type: "grad"
+        },
+        {
+          title: "Tecnólogo em Análise e Desenvolvimento de Sistemas",
+          place: "Unopar",
+          period: "Superior Tecnológico",
+          status: "Concluído",
+          type: "grad"
+        },
+        {
+          title: "Técnico em Análise e Desenvolvimento de Sistemas",
+          place: "SENAI",
+          period: "Ensino Técnico",
+          status: "Concluído",
+          type: "cert"
+        },
+        {
+          title: "Jovem Aprendiz em Eletroeletrônica",
+          place: "SENAI",
+          period: "Qualificação profissional",
+          status: "Concluído",
+          type: "cert"
+        }
+      ]
+    };
+
+    const iconsSVG = {
+      github: (size = 18) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`,
+      linkedin: (size = 18) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>`
+    };
+
+    let currentFilter = "Todos";
+
+    function renderPortfolio() {
+      const d = portfolioData;
+
+      document.title = `${d.name} — Portfólio`;
+      document.getElementById("nav-logo").innerHTML = `${d.name.split(" ")[0]}<span>.dev</span>`;
+      document.getElementById("hero-status").textContent = d.status;
+      document.getElementById("hero-name").textContent = d.name;
+      document.getElementById("hero-role").textContent = d.role;
+      document.getElementById("hero-summary").textContent = d.summary;
+      document.getElementById("hero-cv").href = d.cvUrl;
+
+      const socialHtml = `
+        <a href="${d.github}" target="_blank" rel="noreferrer" class="social-btn" aria-label="GitHub" title="GitHub">
+          ${iconsSVG.github(18)}
+        </a>
+        <a href="${d.linkedin}" target="_blank" rel="noreferrer" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+          ${iconsSVG.linkedin(18)}
+        </a>
+        <a href="mailto:${d.email}" class="social-btn" aria-label="E-mail" title="E-mail">
+          <i data-lucide="mail" width="18" height="18"></i>
+        </a>
+      `;
+      document.getElementById("hero-socials").innerHTML = socialHtml;
+      document.getElementById("contact-socials").innerHTML = socialHtml;
+
+      document.getElementById("about-paragraphs").innerHTML = d.about.map(p => `<p>${p}</p>`).join("");
+      document.getElementById("about-areas").innerHTML = d.areas.map(a => `
+        <div class="area-card">
+          <div class="area-icon gradient-bg">
+            <i data-lucide="${a.icon}" width="20" height="20"></i>
+          </div>
+          <h3>${a.title}</h3>
+          <p>${a.text}</p>
+        </div>
+      `).join("");
+
+      renderFilters();
+      renderProjects();
+
+      document.getElementById("skills-container").innerHTML = d.skills.map(s => `
+        <div class="skill-row">
+          <div class="skill-group-title font-display">${s.group}</div>
+          <div class="skill-items">
+            ${s.items.map(item => `<span class="skill-pill">${item}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("education-container").innerHTML = d.education.map(e => {
+        const iconName = e.type === "grad" ? "graduation-cap" : "award";
+        const statusClass = e.status === "Em andamento" ? "status-ongoing" : "status-done";
+        return `
+          <li class="timeline-item">
+            <span class="timeline-icon gradient-bg">
+              <i data-lucide="${iconName}" width="16" height="16"></i>
+            </span>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <h3>${e.title}</h3>
+                <span class="status-pill ${statusClass}">${e.status}</span>
+              </div>
+              <p class="timeline-meta">${e.place} · ${e.period}</p>
+            </div>
+          </li>
+        `;
+      }).join("");
+
+      document.getElementById("contact-mailto").href = `mailto:${d.email}`;
+      document.getElementById("contact-email-label").textContent = d.email;
+      document.getElementById("footer-text").textContent = `© ${new Date().getFullYear()} ${d.name}. Desenvolvido com HTML, CSS e JavaScript.`;
+
+      lucide.createIcons();
+    }
+
+    function renderFilters() {
+      const categories = ["Todos", ...new Set(portfolioData.projects.map(p => p.category))];
+      const filterBar = document.getElementById("project-filters");
+
+      filterBar.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${currentFilter === cat ? "active" : ""}" onclick="setFilter('${cat}')">
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function setFilter(category) {
+      currentFilter = category;
+      renderFilters();
+      renderProjects();
+      lucide.createIcons();
+    }
+
+    function renderProjects() {
+      const filtered = currentFilter === "Todos"
+        ? portfolioData.projects
+        : portfolioData.projects.filter(p => p.category === currentFilter);
+
+      document.getElementById("projects-container").innerHTML = filtered.map(p => `
+        <article class="project-card">
+          <div class="project-thumb">
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.title}">`
+              : `<div class="thumb-placeholder"><i data-lucide="image" width="32" height="32"></i></div>`
+            }
+            <span class="project-badge">${p.category}</span>
+          </div>
+          <div class="project-content">
+            <h3>${p.title}</h3>
+            <p>${p.description}</p>
+            <div class="tags-list">
+              ${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+            </div>
+            <div class="project-links">
+              <a href="${p.demo}" target="_blank" rel="noreferrer" class="demo-btn gradient-bg">
+                <i data-lucide="external-link" width="15" height="15"></i> Demo ao vivo
+              </a>
+              <a href="${p.repo}" target="_blank" rel="noreferrer" class="repo-btn">
+                ${iconsSVG.github(15)} Código
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    themeToggleBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      html.setAttribute("data-theme", nextTheme);
+
+      themeToggleBtn.innerHTML = `<i data-lucide="${nextTheme === "dark" ? "sun" : "moon"}" width="17" height="17"></i>`;
+      lucide.createIcons();
+    });
+
+    const menuToggleBtn = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const mainHeader = document.getElementById("main-header");
+
+    function updateMenuIcon(isOpen) {
+      menuToggleBtn.setAttribute("aria-expanded", isOpen);
+      menuToggleBtn.innerHTML = `<i data-lucide="${isOpen ? "x" : "menu"}" width="18" height="18"></i>`;
+      lucide.createIcons();
+    }
+
+    menuToggleBtn.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("open");
+      updateMenuIcon(isOpen);
+    });
+
+    function closeMobileMenu() {
+      if (mobileMenu.classList.contains("open")) {
+        mobileMenu.classList.remove("open");
+        updateMenuIcon(false);
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!mainHeader.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    const copyBtn = document.getElementById("copy-email-btn");
+    const copyText = document.getElementById("copy-email-text");
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(portfolioData.email);
+      } catch (err) {
+        const input = document.createElement("input");
+        input.value = portfolioData.email;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+      }
+
+      copyText.textContent = "Copiado!";
+      setTimeout(() => {
+        copyText.textContent = "Copiar e-mail";
+      }, 2000);
+    });
+
+    renderPortfolio();
+  </script>
+</body>
+</html>
